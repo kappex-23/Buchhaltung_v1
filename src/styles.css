@@ -1,0 +1,72 @@
+:root {
+  --primaer: #1f6feb;
+  --akzent: #2da44e;
+  --rot: #cf222e;
+  --bg: #f6f8fa;
+  --karte: #ffffff;
+  --text: #1f2328;
+  --leise: #656d76;
+  --linie: #d0d7de;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117;
+    --karte: #161b22;
+    --text: #e6edf3;
+    --leise: #8d96a0;
+    --linie: #30363d;
+    --rot: #f85149;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+.kopf {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px; background: var(--primaer); color: #fff;
+}
+.kopf h1 { margin: 0; font-size: 1.3rem; }
+.firma { opacity: .85; font-size: .9rem; }
+.logo {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #fff; color: var(--primaer);
+  display: grid; place-items: center; font-weight: 700;
+}
+.jahr { margin-left: auto; display: flex; flex-direction: column; font-size: .8rem; }
+.jahr select { margin-top: 2px; }
+main { max-width: 1000px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+.kacheln { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.kachel, .karte {
+  background: var(--karte); border: 1px solid var(--linie); border-radius: 10px; padding: 14px;
+}
+.kachel span { color: var(--leise); font-size: .85rem; display: block; }
+.kachel strong { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.plus { color: var(--akzent); }
+.minus { color: var(--rot); }
+h2 { margin: 0 0 12px; font-size: 1.05rem; }
+.typ-wahl { display: flex; gap: 18px; margin-bottom: 12px; }
+.felder { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.felder label { display: flex; flex-direction: column; font-size: .85rem; color: var(--leise); gap: 4px; }
+.felder .breit { grid-column: 1 / -1; }
+input, select {
+  font: inherit; padding: 8px; border: 1px solid var(--linie); border-radius: 6px;
+  background: var(--karte); color: var(--text);
+}
+button, .knopf {
+  font: inherit; margin-top: 12px; padding: 9px 16px; border: 0; border-radius: 6px;
+  background: var(--primaer); color: #fff; cursor: pointer; display: inline-block;
+}
+.zweit { background: transparent; color: var(--primaer); border: 1px solid var(--primaer); }
+.tabelle-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { padding: 8px 6px; border-bottom: 1px solid var(--linie); text-align: left; white-space: nowrap; }
+td.zahl, th.zahl { text-align: right; font-variant-numeric: tabular-nums; }
+.loeschen { margin: 0; padding: 2px 8px; background: transparent; color: var(--rot); border: 1px solid var(--linie); }
+.zeile { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.zeile h2 { margin: 0; }
+.leer, .hinweis { color: var(--leise); font-size: .85rem; }
+.aktionen button, .aktionen .knopf { margin-right: 8px; }

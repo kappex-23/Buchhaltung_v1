@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buchhaltung</title>
+  <link rel="stylesheet" href="src/styles.css">
+  <script src="config/config.js"></script>
+</head>
+<body>
+  <header class="kopf">
+    <div class="logo" id="logo">KB</div>
+    <div>
+      <h1 id="appName">Buchhaltung</h1>
+      <div class="firma" id="firmenname"></div>
+    </div>
+    <div class="jahr">
+      <label for="jahrFilter">Jahr</label>
+      <select id="jahrFilter"></select>
+    </div>
+  </header>
+
+  <main>
+    <section class="kacheln">
+      <div class="kachel"><span>Einnahmen</span><strong id="sumEin" class="plus">0</strong></div>
+      <div class="kachel"><span>Ausgaben</span><strong id="sumAus" class="minus">0</strong></div>
+      <div class="kachel"><span>Gewinn</span><strong id="sumGewinn">0</strong></div>
+      <div class="kachel" id="kachelUst"><span>USt-Zahllast</span><strong id="sumUst">0</strong></div>
+    </section>
+
+    <section class="karte">
+      <h2>Neue Buchung</h2>
+      <form id="formular">
+        <div class="typ-wahl">
+          <label><input type="radio" name="typ" value="einnahme" checked> Einnahme</label>
+          <label><input type="radio" name="typ" value="ausgabe"> Ausgabe</label>
+        </div>
+        <div class="felder">
+          <label>Datum<input type="date" name="datum" required></label>
+          <label>Betrag (brutto)<input type="text" inputmode="decimal" name="betrag" required pattern="\s*\d+([.,]\d{1,2})?\s*" title="Betrag, z. B. 19,99" placeholder="0,00"></label>
+          <label id="feldSteuer">USt-Satz<select name="steuer"></select></label>
+          <label>Kategorie<select name="kategorie"></select></label>
+          <label class="breit">Beschreibung<input type="text" name="text" placeholder="z. B. Rechnung 2026-014"></label>
+        </div>
+        <button type="submit">Buchung speichern</button>
+      </form>
+    </section>
+
+    <section class="karte">
+      <h2>Monatsübersicht</h2>
+      <div class="tabelle-wrap"><table id="monate"></table></div>
+    </section>
+
+    <section class="karte">
+      <div class="zeile">
+        <h2>Buchungen</h2>
+        <input type="search" id="suche" placeholder="Suchen …">
+      </div>
+      <div class="tabelle-wrap"><table id="buchungen"></table></div>
+      <p class="leer" id="leer">Noch keine Buchungen in diesem Jahr.</p>
+    </section>
+
+    <section class="karte aktionen">
+      <h2>Daten</h2>
+      <button type="button" id="csvExport">CSV für Steuerberater</button>
+      <button type="button" id="backupExport" class="zweit">Sicherung herunterladen</button>
+      <label class="knopf zweit">Sicherung laden<input type="file" id="backupImport" accept=".json" hidden></label>
+      <p class="hinweis">Die Daten werden nur in diesem Browser gespeichert. Bitte regelmäßig eine Sicherung herunterladen.</p>
+    </section>
+  </main>
+
+  <script src="src/app.js"></script>
+</body>
+</html>
